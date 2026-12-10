@@ -45,10 +45,40 @@ struct Osoba {
     DataUrodzenia du;
 };
 
+struct Osoba2 {
+    string imie;
+    string nazwisko;
+    int l_rodzenstwa;
+    int l_potomstwa;
+};
+
+struct Pracownik {
+    string imie;
+    string nazwisko;
+    double wynagrodzenie;
+};
+
+struct Samochod {
+    string marka;
+    string model;
+    int rok_produkcji;
+    double przebieg;
+};
+
 // Funkcje
 int areaOfRectangle(Rectangle rec);
 
 void Rewrite(Triangle* trojkat_1, Triangle* trojkat_2);
+
+Point createPoint(int x, int y);
+
+void Zadanie8();
+
+void podwyzka(Pracownik* osoba, double procent);
+
+Produkt* znajdzProdukt(Produkt* tab, int n, string nazwa);
+
+void wyswietl(Osoba2 tab[], int n);
 
 int main()
 {
@@ -138,7 +168,129 @@ int main()
 
     cout << "imie: " << os1.imie << ", nazwisko: " << os1.nazwisko << ", data urodzenia: " << os1.du.dzien << "." << os1.du.miesiac << "." << os1.du.rok;*/
 
+    // Zadanie 8
+    // Zadanie8();
 
+    // Zadanie 9
+    /*Pracownik p1 = { "Borys", "Kurtiak", 1000 };
+
+    cout << "Wynagrodzenie przed podwyzka: " << p1.wynagrodzenie << endl;
+
+    podwyzka(&p1, 20);
+    cout << "Wynagordzenie po podwyzce: " << p1.wynagrodzenie << endl;*/
+
+    // Zadanie 10
+    /*Samochod* s1 = new Samochod;
+    cout << "Podaj marke samochodu: ";
+    cin >> s1->marka;
+
+    cout << "Podaj model samochodu: ";
+    cin >> s1->model;
+
+    cout << "Podaj rok produkcji samochodu: ";
+    cin >> s1->rok_produkcji;
+
+    cout << "Podaj przebieg samochodu: ";
+    cin >> s1->przebieg;
+
+    cout << "Marka: " << s1->marka << ", model: " << s1->model << ", rok produkcji: " << s1->rok_produkcji << ", przebieg: " << s1->przebieg;
+    
+    delete s1;*/
+    // Zadanie 11
+    /*int n, suma = 0;
+    cout << "Podaj liczbe pracownikow: ";
+    cin >> n;
+    Pracownik* p = new Pracownik[n];
+    for (int i = 0; i < n; i++) {
+        cout << "Podaj imie: ";
+        cin >> p[i].imie;
+        cout << "Podaj nazwisko: ";
+        cin >> p[i].nazwisko;
+        cout << "Podaj wynagordzenie: ";
+        cin >> p[i].wynagrodzenie;
+        suma += p[i].wynagrodzenie;
+    }
+
+    cout << setw(15) << "Imie" << setw(20) << "Nazwisko" << setw(15) << "Wynagordzenie" << endl;
+
+    for (int i = 0; i < n; i++) {
+        cout << setw(15) << p[i].imie << setw(20) << p[i].nazwisko << setw(15) << p[i].wynagrodzenie << endl;
+    }
+
+    cout << "Srednia wynagordzenia: " << static_cast<double>(suma) / n;
+
+    delete[] p;*/
+
+    // Zadanie 12
+    /*int n;
+    cout << "Podaj ilosc produktow: ";
+    cin >> n;
+    Produkt* p = new Produkt[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "Nazwa produktu " << i + 1 << ": ";
+        cin >> p[i].nazwa;
+        cout << "Cena produktu " << i + 1 << ": ";
+        cin >> p[i].cena;
+        cout << "Liczba sztuk produktu " << i + 1 << ": ";
+        cin >> p[i].l_sztuk;
+    }
+
+    Produkt* wynik = znajdzProdukt(p, n, "mleko");
+
+    if (wynik != nullptr)
+        cout << "Znaleziono produkt: " << wynik->nazwa << " z cena: " << wynik->cena << " i liczba sztuk: " << wynik->l_sztuk;
+    else
+        cout << "Nie znaleziono produktu" << endl;
+
+    delete[] p;
+    delete wynik;*/
+
+    // Zadanie 13
+    /*int n;
+    cout << "Podaj ilosc sudentow: ";
+    cin >> n;
+
+    Student* s = new Student[n];
+
+    for (int i = 0; i < n; i++) {
+        cout << "Podaj imie: ";
+        cin >> s[i].imie;
+        cout << "Podaj nazwisko: ";
+        cin >> s[i].naziwsko;
+        cout << "Podaj srednia ocen: ";
+        cin >> s[i].ocena_koncowa;
+    }
+
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - 1 - i; j++) {
+            Student temp = s[j];
+            s[j] = s[j + 1];
+            s[j + 1] = temp;
+        }
+    }
+
+    cout << "\nPosortowana lista:" << endl;
+    for (int i = 0; i < n; i++)
+        cout << s[i].imie << " " << s[i].naziwsko << " " << s[i].ocena_koncowa << endl;
+
+    delete[] s;*/
+
+    // Zadanie 14
+    Osoba2 o[4];
+
+    for (int i = 0; i < 4; i++) {
+        cout << "Podaj imie: ";
+        cin >> o[i].imie;
+        cout << "Podaj nazwisko: ";
+        cin >> o[i].nazwisko;
+        cout << "Podaj liczbe potomstwa: ";
+        cin >> o[i].l_potomstwa;
+        cout << "Podaj liczbe rodzenstwa: ";
+        cin >> o[i].l_rodzenstwa;
+    }
+
+    wyswietl(o, 4);
 }
 
 int areaOfRectangle(Rectangle rec) {
@@ -157,7 +309,10 @@ Point createPoint(int x, int y) {
 void Zadanie8() {
     int x, y;
     
+    cout << "Podaj pierwsza wspolrzedna: ";
     cin >> x;
+
+    cout << "Podaj druga wspolrzedna: ";
     cin >> y;
 
     Point p1 = createPoint(x, y);
@@ -165,4 +320,24 @@ void Zadanie8() {
     Point p2 = createPoint(x, y);
 
     cout << p1.x << " " << p1.y << " " << p2.x << "" << p2.y;
+}
+
+void podwyzka(Pracownik* osoba, double procent) {
+    osoba->wynagrodzenie += osoba->wynagrodzenie * procent / 100.0;
+}
+
+Produkt* znajdzProdukt(Produkt* tab, int n, string nazwa) {
+    for (int i = 0; i < n; i++) {
+        if (tab[i].nazwa == nazwa)
+            return &tab[i];
+    }
+    return nullptr;
+}
+
+void wyswietl(Osoba2 tab[], int n) {
+    cout << left << setw(15) << "Imie" << setw(20) << "Nazwisko" << setw(20) << "Liczba potomstwa" << setw(20) << "Liczba rodzeństwa" << endl;
+
+    for (int i = 0; i < 4; i++)
+        if (tab[i].l_potomstwa == (tab[i].l_rodzenstwa + 1))
+            cout << setw(15) << tab[i].imie << setw(20) << tab[i].nazwisko << setw(20) << tab[i].l_potomstwa << setw(20) << tab[i].l_rodzenstwa << endl;
 }
